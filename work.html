@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Work — Studio of Jay" />
+  <title>Work — Studio of Jay</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="preloader preloader--quick" id="preloader" role="status" aria-label="Loading Studio of Jay">
+    <div class="preloader-inner">
+      <svg class="preloader-logo" viewBox="0 0 133 325" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter">
+          <path class="logo-stroke logo-cup" pathLength="100" d="M 1 7.5 H 34 V 63.5 A 30.5 30.5 0 0 0 95 63.5 V 7.5 H 132" />
+          <path class="logo-stroke logo-stem" pathLength="100" d="M 64.5 92 V 287" />
+          <path class="logo-stroke logo-hook" pathLength="100" d="M 95 154 V 287 A 30.5 30.5 0 0 1 34 287 V 271" />
+          <path class="logo-stroke logo-bar logo-bar-1" pathLength="100" d="M 58 160.5 H 119" />
+          <path class="logo-stroke logo-bar logo-bar-2" pathLength="100" d="M 58 200.5 H 119" />
+          <path class="logo-stroke logo-bar logo-bar-3" pathLength="100" d="M 58 241.5 H 119" />
+        </g>
+        <g class="logo-dot-wrap">
+          <circle class="logo-dot" cx="95" cy="127" r="6.5" fill="currentColor" />
+        </g>
+      </svg>
+      <p class="preloader-caption">Studio of Jay</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-logo" viewBox="0 0 133 325" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter">
+            <path d="M 1 7.5 H 34 V 63.5 A 30.5 30.5 0 0 0 95 63.5 V 7.5 H 132" />
+            <path d="M 64.5 92 V 287" />
+            <path d="M 95 154 V 287 A 30.5 30.5 0 0 1 34 287 V 271" />
+            <path d="M 58 160.5 H 119" />
+            <path d="M 58 200.5 H 119" />
+            <path d="M 58 241.5 H 119" />
+          </g>
+          <circle cx="95" cy="127" r="6.5" fill="currentColor" />
+        </svg>
+        <span>Studio of Jay</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link is-active" href="work.html" aria-current="page">Work</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-content">
+    <section class="container work-section" aria-labelledby="work-heading">
+      <div class="page-head">
+        <div class="work-head-row">
+          <h1 id="work-heading" class="page-title">
+            <button class="work-title-reset is-active" type="button" data-filter="all" aria-pressed="true">
+              Work
+            </button>
+          </h1>
+          <div class="work-categories" role="group" aria-label="Filter work by category">
+            <button class="category-btn" type="button" data-filter="still-life" aria-pressed="false">
+              Still Life
+            </button>
+            <button class="category-btn" type="button" data-filter="campaign" aria-pressed="false">
+              Campaign
+            </button>
+            <button class="category-btn" type="button" data-filter="magazine" aria-pressed="false">
+              Magazine
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 31 portfolio projects (4:5 ratio, right-hand PDF cover photos, title-only captions) -->
+      <div class="cube-grid" id="work-grid">
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/888-jewel.html">
+            <span class="cube-frame">
+              <img src="assets/projects/888-jewel/cover.jpg" alt="888 Jewel" decoding="async" />
+            </span>
+            <span class="cube-title">888 Jewel</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/button-free.html">
+            <span class="cube-frame">
+              <img src="assets/projects/button-free/cover.jpg" alt="Button Free" decoding="async" />
+            </span>
+            <span class="cube-title">Button Free</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/untitled-jewelry-i.html">
+            <span class="cube-frame">
+              <img src="assets/projects/untitled-jewelry-i/cover.jpg" alt="Untitled" decoding="async" />
+            </span>
+            <span class="cube-title">Untitled</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/untitled-animation.html">
+            <span class="cube-frame">
+              <img src="assets/projects/untitled-animation/cover.jpg" alt="Untitled" decoding="async" />
+            </span>
+            <span class="cube-title">Untitled</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/pettine-e-guanto.html">
+            <span class="cube-frame">
+              <img src="assets/projects/pettine-e-guanto/cover.jpg" alt="Pettine e Guanto" decoding="async" />
+            </span>
+            <span class="cube-title">Pettine e Guanto</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/j-lindeberg-button.html">
+            <span class="cube-frame">
+              <img src="assets/projects/j-lindeberg-button/cover.jpg" alt="J.Lindeberg Button" decoding="async" />
+            </span>
+            <span class="cube-title">J.Lindeberg Button</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/untitled-jewelry-ii.html">
+            <span class="cube-frame">
+              <img src="assets/projects/untitled-jewelry-ii/cover.jpg" alt="Untitled" decoding="async" />
+            </span>
+            <span class="cube-title">Untitled</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/sponge-attack.html">
+            <span class="cube-frame">
+              <img src="assets/projects/sponge-attack/cover.jpg" alt="Sponge Attack" decoding="async" />
+            </span>
+            <span class="cube-title">Sponge Attack</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/untitled.html">
+            <span class="cube-frame">
+              <img src="assets/projects/untitled/cover.jpg" alt="Untitled" decoding="async" />
+            </span>
+            <span class="cube-title">Untitled</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/pincer-e-vidro.html">
+            <span class="cube-frame">
+              <img src="assets/projects/pincer-e-vidro/cover.jpg" alt="Pincer e Vidro" decoding="async" />
+            </span>
+            <span class="cube-title">Pincer e Vidro</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/dandelion-ferro.html">
+            <span class="cube-frame">
+              <img src="assets/projects/dandelion-ferro/cover.jpg" alt="Dandelion Ferro" decoding="async" />
+            </span>
+            <span class="cube-title">Dandelion Ferro</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/cookie-in-sewing-kit.html">
+            <span class="cube-frame">
+              <img src="assets/projects/cookie-in-sewing-kit/cover.jpg" alt="Cookie in Sewing Kit" decoding="async" />
+            </span>
+            <span class="cube-title">Cookie in Sewing Kit</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/are-you-okay.html">
+            <span class="cube-frame">
+              <img src="assets/projects/are-you-okay/cover.jpg" alt="Are You Okay" decoding="async" />
+            </span>
+            <span class="cube-title">Are You Okay</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/clay-teeth.html">
+            <span class="cube-frame">
+              <img src="assets/projects/clay-teeth/cover.jpg" alt="Clay Teeth" decoding="async" />
+            </span>
+            <span class="cube-title">Clay Teeth</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/virtus-magazine-soft-armor.html">
+            <span class="cube-frame">
+              <img src="assets/projects/virtus-magazine-soft-armor/cover.jpg" alt="Virtus Magazine — Soft Armor" decoding="async" />
+            </span>
+            <span class="cube-title">Virtus Magazine — Soft Armor</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="still-life">
+          <a class="cube-trigger" href="projects/olho-pupila.html">
+            <span class="cube-frame">
+              <img src="assets/projects/olho-pupila/cover.jpg" alt="Olho Pupila" decoding="async" />
+            </span>
+            <span class="cube-title">Olho Pupila</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="campaign">
+          <a class="cube-trigger" href="projects/sant-ambroeus-90-anni.html">
+            <span class="cube-frame">
+              <img src="assets/projects/sant-ambroeus-90-anni/cover.jpg" alt="Sant Ambroeus — 90 Anni" decoding="async" />
+            </span>
+            <span class="cube-title">Sant Ambroeus — 90 Anni</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="campaign">
+          <a class="cube-trigger" href="projects/svheda.html">
+            <span class="cube-frame">
+              <img src="assets/projects/svheda/cover.jpg" alt="Svheda" decoding="async" />
+            </span>
+            <span class="cube-title">Svheda</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="campaign">
+          <a class="cube-trigger" href="projects/miriam.html">
+            <span class="cube-frame">
+              <img src="assets/projects/miriam/cover.jpg" alt="Miriam" decoding="async" />
+            </span>
+            <span class="cube-title">Miriam</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="campaign">
+          <a class="cube-trigger" href="projects/penhaligons-the-cut-and-sartorial.html">
+            <span class="cube-frame">
+              <img src="assets/projects/penhaligons-the-cut-and-sartorial/cover.jpg" alt="Penhaligon&#39;s — The Cut &amp; Sartorial Campaign" decoding="async" />
+            </span>
+            <span class="cube-title">Penhaligon&#39;s — The Cut &amp; Sartorial Campaign</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="campaign">
+          <a class="cube-trigger" href="projects/the-making-of-gucci-bag.html">
+            <span class="cube-frame">
+              <img src="assets/projects/the-making-of-gucci-bag/cover.jpg" alt="The Making of Gucci Bag" decoding="async" />
+            </span>
+            <span class="cube-title">The Making of Gucci Bag</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="campaign">
+          <a class="cube-trigger" href="projects/hogan-fw25-26.html">
+            <span class="cube-frame">
+              <img src="assets/projects/hogan-fw25-26/cover.jpg" alt="Hogan FW25/26" decoding="async" />
+            </span>
+            <span class="cube-title">Hogan FW25/26</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="campaign">
+          <a class="cube-trigger" href="projects/sugar-fw24-25.html">
+            <span class="cube-frame">
+              <img src="assets/projects/sugar-fw24-25/cover.jpg" alt="Sugar FW24–25" decoding="async" />
+            </span>
+            <span class="cube-title">Sugar FW24–25</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="magazine">
+          <a class="cube-trigger" href="projects/vanguard-somewhere-in-between.html">
+            <span class="cube-frame">
+              <img src="assets/projects/vanguard-somewhere-in-between/cover.jpg" alt="Vanguard Magazine — Somewhere in Between, Sacred and Profane" decoding="async" />
+            </span>
+            <span class="cube-title">Vanguard Magazine — Somewhere in Between, Sacred and Profane</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="magazine">
+          <a class="cube-trigger" href="projects/faces-magazine-persona.html">
+            <span class="cube-frame">
+              <img src="assets/projects/faces-magazine-persona/cover.jpg" alt="Faces Magazine — Persona" decoding="async" />
+            </span>
+            <span class="cube-title">Faces Magazine — Persona</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="magazine">
+          <a class="cube-trigger" href="projects/family-style-fall-2024.html">
+            <span class="cube-frame">
+              <img src="assets/projects/family-style-fall-2024/cover.jpg" alt="Family Style Fall 2024 Issue n.3" decoding="async" />
+            </span>
+            <span class="cube-title">Family Style Fall 2024 Issue n.3</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="magazine">
+          <a class="cube-trigger" href="projects/elle-baltic-valentina-ferragni.html">
+            <span class="cube-frame">
+              <img src="assets/projects/elle-baltic-valentina-ferragni/cover.jpg" alt="Elle Baltic — Valentina Ferragni" decoding="async" />
+            </span>
+            <span class="cube-title">Elle Baltic — Valentina Ferragni</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="magazine">
+          <a class="cube-trigger" href="projects/vanguard-digital-intimacy.html">
+            <span class="cube-frame">
+              <img src="assets/projects/vanguard-digital-intimacy/cover.jpg" alt="Vanguard Magazine — Digital Intimacy" decoding="async" />
+            </span>
+            <span class="cube-title">Vanguard Magazine — Digital Intimacy</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="magazine">
+          <a class="cube-trigger" href="projects/schon-magazine-structure-love.html">
+            <span class="cube-frame">
+              <img src="assets/projects/schon-magazine-structure-love/cover.jpg" alt="Sch&#246;n! Magazine — Structure Love" decoding="async" />
+            </span>
+            <span class="cube-title">Sch&#246;n! Magazine — Structure Love</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="magazine">
+          <a class="cube-trigger" href="projects/vanguard-high-society-higher-fantasies.html">
+            <span class="cube-frame">
+              <img src="assets/projects/vanguard-high-society-higher-fantasies/cover.jpg" alt="Vanguard Magazine — High Society Higher Fantasies" decoding="async" />
+            </span>
+            <span class="cube-title">Vanguard Magazine — High Society Higher Fantasies</span>
+          </a>
+        </article>
+        <article class="cube-card is-visible" data-group="magazine">
+          <a class="cube-trigger" href="projects/17-23-magazine-farm-story.html">
+            <span class="cube-frame">
+              <img src="assets/projects/17-23-magazine-farm-story/cover.jpg" alt="17:23 Magazine — Farm Story Vol.237 2024" decoding="async" />
+            </span>
+            <span class="cube-title">17:23 Magazine — Farm Story Vol.237 2024</span>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="current-year">2026</span> Studio of Jay</span>
+      <a class="footer-top" href="index.html">Home</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
