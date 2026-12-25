@@ -7,18 +7,10 @@
   const SLIDESHOW_INTERVAL_MS = 500;
   const MAX_AUTO_CYCLES = 6;
   const TRANSITION_FLAG = "soj-page-transition";
+  const SPOTIFY_URL = "https://open.spotify.com/playlist/0oLOyfDYOrkBsSL6boPRxX?si=db59a55831524038";
+  const SPOTIFY_EMBED_URL = "https://open.spotify.com/embed/playlist/0oLOyfDYOrkBsSL6boPRxX?utm_source=generator&theme=0";
 
   const preloader = document.getElementById("preloader");
-  const replayBtn = document.getElementById("replay-intro");
-  const slides = Array.from(document.querySelectorAll(".landing-slide"));
-  const toggleSlideshowBtn = document.getElementById("toggle-slideshow");
-  const workGrid = document.getElementById("work-grid");
-  const workSentinel = document.getElementById("work-sentinel");
-  const workMoreWrap = document.getElementById("work-more-wrap");
-  const loadMoreBtn = document.getElementById("load-more-cubes");
-  const filterStatus = document.getElementById("work-filter-status");
-  const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
-  const yearEl = document.getElementById("current-year");
 
   const sheet = document.getElementById("work-sheet");
   const sheetMeta = document.getElementById("sheet-meta");
@@ -32,6 +24,7 @@
   let activeSlideIndex = 0;
   let slideshowPaused = false;
   let lastTriggerEl = null;
+  let isNavigating = false;
 
   function prefersReducedMotion() {
     return (
@@ -40,7 +33,12 @@
     );
   }
 
+  function getSlides() {
+    return Array.from(document.querySelectorAll(".landing-slide"));
+  }
+
   function showSlide(index) {
+    const slides = getSlides();
     if (slides.length === 0) return;
     activeSlideIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, idx) => {
@@ -54,6 +52,7 @@
   }
 
   function startSlideshow() {
+    const slides = getSlides();
     if (slides.length <= 1 || slideshowPaused || prefersReducedMotion()) return;
     stopSlideshow();
     slideshowTimer = setInterval(() => {
@@ -62,6 +61,7 @@
   }
 
   function syncSlideshowButton() {
+    const toggleSlideshowBtn = document.getElementById("toggle-slideshow");
     if (!toggleSlideshowBtn) return;
     toggleSlideshowBtn.textContent = slideshowPaused ? "Play reel" : "Pause reel";
     toggleSlideshowBtn.setAttribute("aria-pressed", String(slideshowPaused));
@@ -129,7 +129,122 @@
     }
   }
 
+  function updateYear() {
+    const yearEl = document.getElementById("current-year");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+  }
+
+  function initSpotifyPlayer() {
+    if (document.getElementById("spotify-dock")) return;
+
+    const dock = document.createElement("aside");
+    dock.id = "spotify-dock";
+    dock.className = "spotify-dock";
+    dock.setAttribute("aria-label", "Studio of Jay Spotify Playlist");
+
+    dock.innerHTML = [
+      '<div class="spotify-dock-inner">',
+      '  <div class="spotify-dock-bar">',
+      '    <span class="spotify-dock-label">Playlist</span>',
+      '    <div class="spotify-dock-actions">',
+      `      <a class="spotify-open-link" href="${SPOTIFY_URL}" target="_blank" rel="noopener noreferrer">Open in Spotify &#8599;</a>`,
+      '      <button class="spotify-dock-toggle" type="button" aria-expanded="true">Hide</button>',
+      '    </div>',
+      '  </div>',
+      '  <div class="spotify-dock-frame">',
+      `    <iframe title="Studio of Jay Spotify Playlist" src="${SPOTIFY_EMBED_URL}" width="100%" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`,
+      '  </div>',
+      '</div>'
+    ].join("");
+
+    document.body.appendChild(dock);
+
+    const toggleBtn = dock.querySelector(".spotify-dock-toggle");
+    toggleBtn?.addEventListener("click", () => {
+      const collapsed = dock.classList.toggle("is-collapsed");
+      document.body.classList.toggle("has-spotify-collapsed", collapsed);
+      toggleBtn.textContent = collapsed ? "Show" : "Hide";
+      toggleBtn.setAttribute("aria-expanded", String(!collapsed));
+    });
+  }
+
+  async function swapPage(destination, options) {
+    const pushHistory = Boolean(options && options.pushHistory);
+    if (isNavigating) return;
+    isNavigating = true;
+
+    const leaveWait = prefersReducedMotion() ? 0 : 180;
+    if (preloader) {
+      clearTimeout(preloaderTimer);
+      stopSlideshow();
+      preloader.hidden = false;
+      preloader.classList.remove("is-done", "is-animating");
+      void preloader.offsetWidth;
+      preloader.classList.add("is-leaving");
+    }
+
+    try {
+      const [response] = await Promise.all([
+        fetch(destination, { credentials: "same-origin" }),
+        new Promise((resolve) => setTimeout(resolve, leaveWait))
+      ]);
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      if (!doc || !doc.body) throw new Error("Invalid HTML");
+
+      if (pushHistory && history.pushState) {
+        history.pushState({ url: destination }, "", destination);
+      }
+
+      document.title = doc.title;
+      const keepCollapsed = document.body.classList.contains("has-spotify-collapsed");
+      document.body.className = doc.body.className;
+      if (keepCollapsed) {
+        document.body.classList.add("has-spotify-collapsed");
+      }
+
+      const dock = document.getElementById("spotify-dock");
+      Array.from(document.body.children).forEach((child) => {
+        if (child === preloader || child === dock || child.tagName === "SCRIPT") return;
+        child.remove();
+      });
+
+      const fragment = document.createDocumentFragment();
+      Array.from(doc.body.children).forEach((child) => {
+        if (child.id === "preloader" || child.tagName === "SCRIPT") return;
+        fragment.appendChild(document.importNode(child, true));
+      });
+
+      if (dock && dock.parentNode === document.body) {
+        document.body.insertBefore(fragment, dock);
+      } else {
+        document.body.appendChild(fragment);
+      }
+
+      activeSlideIndex = 0;
+      slideshowPaused = false;
+      window.scrollTo({ top: 0, behavior: "auto" });
+      updateYear();
+      initHome({ spaTransition: true });
+      initWorkGrid();
+    } catch (_) {
+      try {
+        sessionStorage.setItem(TRANSITION_FLAG, "1");
+      } catch (__) {}
+      window.location.href = destination;
+    } finally {
+      isNavigating = false;
+    }
+  }
+
   function initPageTransitions() {
+    if (history.replaceState) {
+      history.replaceState({ url: window.location.href }, "", window.location.href);
+    }
+
     document.addEventListener("click", (event) => {
       if (event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -138,6 +253,13 @@
 
       event.preventDefault();
       const destination = anchor.href;
+
+      // Use persistent SPA swap over HTTP(S) so Spotify playback continues uninterrupted
+      if (window.location.protocol !== "file:" && window.fetch && window.DOMParser) {
+        swapPage(destination, { pushHistory: true });
+        return;
+      }
+
       try {
         sessionStorage.setItem(TRANSITION_FLAG, "1");
       } catch (_) {}
@@ -157,6 +279,12 @@
       }
     });
 
+    window.addEventListener("popstate", () => {
+      if (window.location.protocol !== "file:" && window.fetch && window.DOMParser) {
+        swapPage(window.location.href, { pushHistory: false });
+      }
+    });
+
     // Clear transition curtain if user returns via browser Back/Forward cache
     window.addEventListener("pageshow", (event) => {
       if (event.persisted && preloader) {
@@ -169,7 +297,12 @@
     });
   }
 
-  function initHome() {
+  let globalHomeListenersBound = false;
+  function initHome(options) {
+    const slides = getSlides();
+    const toggleSlideshowBtn = document.getElementById("toggle-slideshow");
+    const replayBtn = document.getElementById("replay-intro");
+
     if (slides.length > 0 && prefersReducedMotion()) {
       slideshowPaused = true;
       syncSlideshowButton();
@@ -187,39 +320,48 @@
       }
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        stopSlideshow();
-      } else if (!preloader || preloader.classList.contains("is-done")) {
-        startSlideshow();
+    replayBtn?.addEventListener("click", () => {
+      if (window.location.hash === "#landing" && history.replaceState) {
+        history.replaceState({ url: window.location.pathname }, "", window.location.pathname);
       }
+      startPreloader({ quick: false });
     });
+
+    if (!globalHomeListenersBound) {
+      globalHomeListenersBound = true;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopSlideshow();
+        } else if (!preloader || preloader.classList.contains("is-done")) {
+          startSlideshow();
+        }
+      });
+      preloader?.addEventListener("click", finishPreloader);
+    }
 
     if (!preloader) return;
 
-    const fromTransition = consumeTransitionFlag();
+    const spaTransition = Boolean(options && options.spaTransition);
+    const fromTransition = spaTransition || consumeTransitionFlag();
     const isSubpage = document.body.classList.contains("page-sub");
 
     // Full 3s intro on direct home visit; brisk 1.15s animation on page transfers
-    if (isSubpage) {
-      startPreloader({ quick: true });
-    } else if (fromTransition || window.location.hash === "#landing") {
+    if (isSubpage || fromTransition || window.location.hash === "#landing") {
       startPreloader({ quick: true });
     } else {
       startPreloader({ quick: false });
     }
-
-    preloader.addEventListener("click", finishPreloader);
-    replayBtn?.addEventListener("click", () => {
-      if (window.location.hash === "#landing" && history.replaceState) {
-        history.replaceState(null, "", window.location.pathname);
-      }
-      startPreloader({ quick: false });
-    });
   }
 
   function initWorkGrid() {
+    const workGrid = document.getElementById("work-grid");
     if (!workGrid) return;
+
+    const workSentinel = document.getElementById("work-sentinel");
+    const workMoreWrap = document.getElementById("work-more-wrap");
+    const loadMoreBtn = document.getElementById("load-more-cubes");
+    const filterStatus = document.getElementById("work-filter-status");
+    const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
 
     const baseTemplates = Array.from(workGrid.children).map((card) => {
       const clone = card.cloneNode(true);
@@ -387,10 +529,8 @@
     }
   }
 
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
-
+  updateYear();
+  initSpotifyPlayer();
   initPageTransitions();
   initHome();
   initWorkGrid();

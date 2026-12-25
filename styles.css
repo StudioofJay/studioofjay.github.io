@@ -25,6 +25,7 @@ html {
 
 body {
   margin: 0;
+  padding-bottom: var(--spotify-dock-space, 128px);
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-serif);
@@ -32,6 +33,10 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+body.has-spotify-collapsed {
+  --spotify-dock-space: 56px;
 }
 
 img,
@@ -1079,6 +1084,90 @@ button {
   font-weight: 400;
   font-size: clamp(1.65rem, 4vw, 2.2rem);
   line-height: 1.15;
+}
+
+/* =========================================================
+   Persistent Spotify Playlist Dock
+   ========================================================= */
+.spotify-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--rule);
+  padding: 0.45rem var(--gutter) calc(0.55rem + env(safe-area-inset-bottom));
+}
+
+.spotify-dock-inner {
+  width: min(100%, var(--max-width));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.spotify-dock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 28px;
+}
+
+.spotify-dock-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spotify-dock-label,
+.spotify-dock-toggle,
+.spotify-open-link {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.spotify-open-link {
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink);
+  padding-bottom: 1px;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.spotify-open-link:hover,
+.spotify-dock-toggle:hover {
+  color: var(--ink);
+  opacity: 0.72;
+}
+
+.spotify-dock-frame {
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: height 0.25s ease, opacity 0.2s ease;
+}
+
+.spotify-dock.is-collapsed .spotify-dock-frame {
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spotify-dock-frame iframe {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border: 0;
 }
 
 /* =========================================================
